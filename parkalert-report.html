@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParkAlert – Smart Parking Information Application</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['"Atkinson Hyperlegible"', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+      colors: {
+        sign: '#0a4aa6',
+        signdeep: '#06306e',
+        paper: '#f6f8fb',
+        ink: '#0f1b2d',
+        mute: '#566379',
+        line: '#d9e0ea',
+        ok: '#15803d',
+        okbg: '#dcfce7',
+        busy: '#b91c1c',
+        busybg: '#fee2e2',
+        na: '#5b6573',
+        nabg: '#e8ebf0'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print { .no-print { display: none !important; } body { background: #fff; } }
+</style>
+</head>
+<body class="bg-paper font-sans text-ink antialiased leading-relaxed">
+
+<!-- Top bar -->
+<header class="no-print sticky top-0 z-20 border-b border-line bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
+    <a href="#top" class="flex items-center gap-2 font-bold text-sign">
+      <span class="grid size-7 place-items-center rounded-md bg-sign text-lg leading-none text-white">P</span>
+      ParkAlert
+    </a>
+    <nav class="hidden gap-5 text-sm text-mute sm:flex">
+      <a class="hover:text-sign" href="#problem">Problem</a>
+      <a class="hover:text-sign" href="#features">Features</a>
+      <a class="hover:text-sign" href="#tech">Technology</a>
+      <a class="hover:text-sign" href="#plan">Plan</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero: a UK parking sign -->
+<section id="top" class="bg-signdeep">
+  <div class="mx-auto grid max-w-5xl items-center gap-10 px-5 py-14 md:grid-cols-[1fr_auto] md:py-20">
+    <div class="text-white">
+      <h1 class="text-4xl font-bold leading-tight sm:text-5xl">Find parking, and know you’re allowed to park there.</h1>
+      <p class="mt-5 max-w-xl text-lg text-blue-100">ParkAlert is a mobile app concept that puts nearby parking, availability and parking rules on one map for drivers in busy UK towns and cities.</p>
+      <p class="mt-6 text-sm text-blue-200">Project report: Smart Parking Information Application</p>
+    </div>
+    <div class="mx-auto w-52 rounded-2xl border-4 border-white bg-sign p-4 text-center text-white shadow-2xl sm:w-60" aria-hidden="true">
+      <div class="text-[7rem] font-bold leading-none sm:text-[8rem]">P</div>
+      <div class="mt-2 rounded-md bg-white px-2 py-1 text-sm font-bold text-signdeep">Max stay 2 hours</div>
+    </div>
+  </div>
+</section>
+
+<main class="mx-auto max-w-5xl space-y-20 px-5 py-16">
+
+  <!-- Introduction -->
+  <section id="intro" class="grid gap-8 md:grid-cols-[14rem_1fr]">
+    <h2 class="text-2xl font-bold text-sign">Introduction</h2>
+    <div class="max-w-prose space-y-4">
+      <p>ParkAlert is a mobile application designed to help people find parking more easily, especially in busy areas of the UK.</p>
+      <p>Finding parking can be frustrating. In a busy town or city, people can spend a long time driving around, and it is often hard to know the rules, how long you can stay, or whether parking is free at that time.</p>
+      <p>The main purpose of ParkAlert is to bring this information together in one app: look at a map, find nearby parking and check useful details before deciding where to park.</p>
+      <p>The plan is to build a basic prototype first. If that works well, later versions can add real-time parking information and availability prediction.</p>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section id="problem" class="grid gap-8 md:grid-cols-[14rem_1fr]">
+    <h2 class="text-2xl font-bold text-sign">The problem</h2>
+    <div class="max-w-prose space-y-4">
+      <p>Visitors to a busy area they don’t know may drive around several streets before finding a space. They then have to read signs and restrictions, which can be confusing, especially for a short stay.</p>
+      <p class="rounded-r-xl border-l-4 border-sign bg-white p-4 shadow-sm">ParkAlert gives drivers parking locations, availability and rules in one application, so they don’t need to check several different sources.</p>
+    </div>
+  </section>
+
+  <!-- Users -->
+  <section id="users" class="grid gap-8 md:grid-cols-[14rem_1fr]">
+    <div>
+      <h2 class="text-2xl font-bold text-sign">Who would use it</h2>
+      <p class="mt-2 text-sm text-mute">Information is kept simple and easy to read rather than showing everything at once.</p>
+    </div>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      <li class="rounded-xl border border-line bg-white p-4">People visiting a new town or city</li>
+      <li class="rounded-xl border border-line bg-white p-4">Students travelling to university</li>
+      <li class="rounded-xl border border-line bg-white p-4">People going to work in busy areas</li>
+      <li class="rounded-xl border border-line bg-white p-4">Drivers looking for short-term parking</li>
+      <li class="rounded-xl border border-line bg-white p-4 sm:col-span-2">People who want to check restrictions before they park</li>
+    </ul>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <h2 class="text-2xl font-bold text-sign">What the app would do</h2>
+    <p class="mt-2 text-mute">Planned features for the first version.</p>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-5">
+      <!-- Map -->
+      <article class="rounded-2xl border border-line bg-white p-6 lg:col-span-3">
+        <h3 class="text-lg font-bold">Map</h3>
+        <p class="mt-2">The main screen shows parking locations around the user. Users can move around the map or search for a particular area.</p>
+        <!-- mini map sketch -->
+        <div class="relative mt-5 h-44 overflow-hidden rounded-xl bg-blue-50 ring-1 ring-line" role="img" aria-label="Sketch of a map with parking pins in three colours">
+          <div class="absolute left-[8%] top-[55%] h-2 w-[90%] -rotate-6 rounded bg-white"></div>
+          <div class="absolute left-[35%] top-0 h-full w-2 rotate-12 rounded bg-white"></div>
+          <span class="absolute left-[20%] top-[25%] grid size-8 place-items-center rounded-full border-2 border-white bg-ok text-xs font-bold text-white shadow">P</span>
+          <span class="absolute left-[55%] top-[18%] grid size-8 place-items-center rounded-full border-2 border-white bg-busy text-xs font-bold text-white shadow">P</span>
+          <span class="absolute left-[70%] top-[60%] grid size-8 place-items-center rounded-full border-2 border-white bg-na text-xs font-bold text-white shadow">P</span>
+          <span class="absolute left-[44%] top-[48%] size-4 rounded-full border-2 border-white bg-sign shadow ring-8 ring-sign/20"></span>
+        </div>
+      </article>
+
+      <!-- Availability -->
+      <article class="rounded-2xl border border-line bg-white p-6 lg:col-span-2">
+        <h3 class="text-lg font-bold">Parking availability</h3>
+        <p class="mt-2">Each location shows one of three states. Data could start with available parking data or user reports, and move to real-time data later.</p>
+        <ul class="mt-5 space-y-2 text-sm font-bold">
+          <li class="flex items-center gap-2 rounded-full bg-okbg px-4 py-2 text-ok"><span class="size-2.5 rounded-full bg-ok"></span>Available</li>
+          <li class="flex items-center gap-2 rounded-full bg-busybg px-4 py-2 text-busy"><span class="size-2.5 rounded-full bg-busy"></span>Busy / occupied</li>
+          <li class="flex items-center gap-2 rounded-full bg-nabg px-4 py-2 text-na"><span class="size-2.5 rounded-full bg-na"></span>Information unavailable</li>
+        </ul>
+      </article>
+
+      <!-- Rules -->
+      <article class="rounded-2xl border border-line bg-white p-6 lg:col-span-2">
+        <h3 class="text-lg font-bold">Parking rules</h3>
+        <p class="mt-2">Finding a space isn’t enough: the driver needs to know they’re allowed to park. Selecting a location shows:</p>
+        <dl class="mt-4 divide-y divide-line text-sm">
+          <div class="flex justify-between py-2"><dt class="text-mute">When parking is allowed</dt><dd class="font-bold">Times</dd></div>
+          <div class="flex justify-between py-2"><dt class="text-mute">How long you can stay</dt><dd class="font-bold">Max stay</dd></div>
+          <div class="flex justify-between py-2"><dt class="text-mute">Permit needed?</dt><dd class="font-bold">Yes / No</dd></div>
+          <div class="flex justify-between py-2"><dt class="text-mute">Time-based restrictions</dt><dd class="font-bold">Details</dd></div>
+        </dl>
+      </article>
+
+      <!-- Alerts + Reports -->
+      <article class="rounded-2xl border border-line bg-white p-6 lg:col-span-3">
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <h3 class="text-lg font-bold">Parking alerts</h3>
+            <p class="mt-2">Users could be told when useful parking information becomes available near their destination. This will be explored once the basic app works.</p>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold">User reports</h3>
+            <p class="mt-2">Users can report what they see, which helps where there is no live data:</p>
+            <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+              <li class="rounded-full bg-busybg px-3 py-1 text-busy">Area is full</li>
+              <li class="rounded-full bg-okbg px-3 py-1 text-ok">Space available</li>
+              <li class="rounded-full bg-nabg px-3 py-1 text-na">Temporarily closed</li>
+              <li class="rounded-full bg-blue-100 px-3 py-1 text-sign">Restrictions changed</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- User flow -->
+  <section id="flow">
+    <h2 class="text-2xl font-bold text-sign">How a user would use ParkAlert</h2>
+    <p class="mt-2 text-mute">A simple process, so people can find what they need quickly.</p>
+    <ol class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <li class="rounded-xl bg-sign p-4 text-white"><span class="text-sm text-blue-200">Step 1</span><br>Open ParkAlert</li>
+      <li class="rounded-xl bg-sign p-4 text-white"><span class="text-sm text-blue-200">Step 2</span><br>View the map</li>
+      <li class="rounded-xl bg-sign p-4 text-white"><span class="text-sm text-blue-200">Step 3</span><br>Search for an area</li>
+      <li class="rounded-xl bg-sign p-4 text-white"><span class="text-sm text-blue-200">Step 4</span><br>See nearby parking</li>
+      <li class="rounded-xl bg-signdeep p-4 text-white"><span class="text-sm text-blue-200">Step 5</span><br>Select a parking location</li>
+      <li class="rounded-xl bg-signdeep p-4 text-white"><span class="text-sm text-blue-200">Step 6</span><br>Check rules and availability</li>
+      <li class="rounded-xl bg-ok p-4 font-bold text-white sm:col-span-2"><span class="text-sm font-normal text-green-100">Step 7</span><br>Decide where to park</li>
+    </ol>
+  </section>
+
+  <!-- Technology -->
+  <section id="tech" class="grid gap-8 md:grid-cols-[14rem_1fr]">
+    <div>
+      <h2 class="text-2xl font-bold text-sign">Technology</h2>
+      <p class="mt-2 text-sm text-mute">Flutter is the main choice for building the mobile app. Some tools are still being learned, so a basic version comes first.</p>
+    </div>
+    <div>
+      <div class="overflow-x-auto rounded-xl border border-line bg-white">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-blue-50 text-sign">
+            <tr><th class="px-4 py-3 font-bold">Purpose</th><th class="px-4 py-3 font-bold">Technology</th></tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            <tr><td class="px-4 py-3">Mobile app</td><td class="px-4 py-3 font-bold">Flutter</td></tr>
+            <tr><td class="px-4 py-3">Programming language</td><td class="px-4 py-3 font-bold">Dart</td></tr>
+            <tr><td class="px-4 py-3">Database</td><td class="px-4 py-3 font-bold">Firebase</td></tr>
+            <tr><td class="px-4 py-3">Maps</td><td class="px-4 py-3 font-bold">Google Maps API</td></tr>
+            <tr><td class="px-4 py-3">User login</td><td class="px-4 py-3 font-bold">Firebase Authentication</td></tr>
+            <tr><td class="px-4 py-3">Notifications</td><td class="px-4 py-3 font-bold">Firebase Cloud Messaging</td></tr>
+            <tr><td class="px-4 py-3">Data analysis</td><td class="px-4 py-3 font-bold">Python / Google Colab</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 max-w-prose text-sm text-mute">Google Colab could later be used to analyse parking data and test whether machine learning can predict when an area is likely to become busy.</p>
+    </div>
+  </section>
+
+  <!-- Plan -->
+  <section id="plan">
+    <h2 class="text-2xl font-bold text-sign">Development plan</h2>
+    <p class="mt-2 text-mute">Built step by step, not all at once.</p>
+    <ol class="relative mt-8 space-y-6 border-l-2 border-line pl-8">
+      <li class="relative">
+        <span class="absolute -left-[2.6rem] grid size-6 place-items-center rounded-full bg-sign text-xs font-bold text-white">1</span>
+        <h3 class="font-bold">Research</h3>
+        <p class="text-mute">Look at existing parking apps and their features, and research possible parking data sources.</p>
+      </li>
+      <li class="relative">
+        <span class="absolute -left-[2.6rem] grid size-6 place-items-center rounded-full bg-sign text-xs font-bold text-white">2</span>
+        <h3 class="font-bold">Design</h3>
+        <p class="text-mute">Wireframes for the home screen, map, parking details and user reports.</p>
+      </li>
+      <li class="relative">
+        <span class="absolute -left-[2.6rem] grid size-6 place-items-center rounded-full bg-sign text-xs font-bold text-white">3</span>
+        <h3 class="font-bold">Basic prototype</h3>
+        <p class="text-mute">Start development and create the main screens.</p>
+      </li>
+      <li class="relative">
+        <span class="absolute -left-[2.6rem] grid size-6 place-items-center rounded-full bg-sign text-xs font-bold text-white">4</span>
+        <h3 class="font-bold">Map and parking data</h3>
+        <p class="text-mute">Add the map and work out how to display parking locations and information.</p>
+      </li>
+      <li class="relative">
+        <span class="absolute -left-[2.6rem] grid size-6 place-items-center rounded-full bg-sign text-xs font-bold text-white">5</span>
+        <h3 class="font-bold">Database</h3>
+        <p class="text-mute">Use Firebase to store parking information and user reports.</p>
+      </li>
+      <li class="relative">
+        <span class="absolute -left-[2.6rem] grid size-6 place-items-center rounded-full bg-sign text-xs font-bold text-white">6</span>
+        <h3 class="font-bold">Testing</h3>
+        <p class="text-mute">Test the prototype and find problems with the design or functionality.</p>
+      </li>
+      <li class="relative">
+        <span class="absolute -left-[2.6rem] grid size-6 place-items-center rounded-full border-2 border-dashed border-sign bg-paper text-xs font-bold text-sign">7</span>
+        <h3 class="font-bold">Future features</h3>
+        <p class="text-mute">Once the basic version works: real-time information, notifications and parking prediction.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Expected result + Conclusion -->
+  <section id="result" class="grid gap-8 md:grid-cols-2">
+    <div class="rounded-2xl border border-line bg-white p-6">
+      <h2 class="text-xl font-bold text-sign">Expected result</h2>
+      <p class="mt-3">A basic working prototype that demonstrates the main idea: <strong>showing parking information on a map and helping users understand where and when they can park.</strong></p>
+      <p class="mt-3 text-mute">Along the way, the project should build skills in app development, databases, UI design and data analysis, with machine-learning prediction as an extra if time allows.</p>
+    </div>
+    <div class="rounded-2xl bg-sign p-6 text-white">
+      <h2 class="text-xl font-bold">Conclusion</h2>
+      <p class="mt-3 text-blue-100">ParkAlert aims to do more than show parking locations. It gives drivers <strong class="text-white">availability, parking times and restrictions</strong> in one place.</p>
+      <p class="mt-3 text-blue-100">For now the focus is on researching the idea and building a basic prototype, then deciding which advanced features are realistic to add.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line bg-white">
+  <div class="mx-auto max-w-5xl px-5 py-6 text-sm text-mute">ParkAlert – Smart Parking Information Application · Project report</div>
+</footer>
+
+</body>
+</html>
